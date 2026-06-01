@@ -26,6 +26,12 @@
 %bcond_with python2
 %endif
 
+%if 0%{?suse_version} >= 1540
+%bcond_without pyproject
+%else
+%bcond_with pyproject
+%endif
+
 %{?!python_module:%define python_module() python-%{**} python3-%{**}}
 Name:           python-shaptools
 Version:        0
@@ -40,6 +46,10 @@ BuildRequires:  %{python_module pytest}
 %endif
 %if %{with python2}
 BuildRequires:  python-mock
+%endif
+%if %{with pyproject}
+BuildRequires:  %{python_module pip}
+BuildRequires:  %{python_module wheel}
 %endif
 BuildRequires:  %{python_module setuptools}
 BuildRequires:  fdupes
@@ -67,10 +77,18 @@ Integration of shaptools library inside the Salt Bundle, aka venv-salt-minion.
 %setup -q -n %{name}-%{version}
 
 %build
+%if %{with pyproject}
+%pyproject_wheel
+%else
 %python_build
+%endif
 
 %install
+%if %{with pyproject}
+%pyproject_install
+%else
 %python_install
+%endif
 %python_expand %fdupes %{buildroot}%{$python_sitelib}
 # do not install tests
 %python_expand rm -r %{buildroot}%{$python_sitelib}/tests
@@ -117,7 +135,8 @@ fi
 %doc README.md
 %license LICENSE
 %endif
-%{python_sitelib}/*
+%{python_sitelib}/shaptools
+%{python_sitelib}/shaptools-*info
 %python_alternative %{_bindir}/shapcli
 
 %files -n python3-shaptools-venv-salt-minion

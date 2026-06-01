@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Mon Jun  1 02:40:54 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
+
+- Use pyproject macros to build and install for SLE15 SP4+.
+
+-------------------------------------------------------------------
 Tue Sep  9 08:55:15 UTC 2025 - Xabier Arbulu <xarbulu@suse.com>
 
 - Create version 0.3.15
